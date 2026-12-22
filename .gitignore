@@ -2,7 +2,7 @@ pairs
 gcover3
 verify_range
 range_check
-out_*.txt
+/out_*.txt
 *.o
 .DS_Store
 __pycache__/
