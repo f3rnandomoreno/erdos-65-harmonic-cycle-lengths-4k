@@ -1,0 +1,73 @@
+L2 k=8 n=33 (4k+1) t=1 P=2 margen 0.11963
+L2 k=8 n=33 (4k+1) t=2 P=0 margen 0.11963
+L2 k=9 n=34 (4k-2) t=2 P=2 margen 0.12658
+L2 k=9 n=35 (4k-1) t=2 P=2 margen 0.10408
+L2 k=9 n=36 (4k+0) t=2 P=1 margen 0.08372
+L2 k=9 n=37 (4k+1) t=1 P=2 margen 0.06520
+L2 k=9 n=37 (4k+1) t=2 P=0 margen 0.06520
+L2 k=10 n=39 (4k-1) t=2 P=2 margen 0.05091
+L2 k=10 n=40 (4k+0) t=2 P=1 margen 0.05091
+L2 k=10 n=41 (4k+1) t=2 P=1 margen 0.01610
+L2 k=11 n=44 (4k+0) t=2 P=2 margen 0.00290
+L3 k=11 n=45 (4k+1) t=2 margen 0.15731
+L2 k=12 n=47 (4k-1) t=2 P=3 margen 0.12579
+L3 k=12 n=48 (4k+0) t=2 margen 0.14422
+L3 k=12 n=49 (4k+1) t=2 margen 0.13033
+L2 k=13 n=50 (4k-2) t=3 P=2 margen 0.13353
+L2 k=13 n=51 (4k-1) t=3 P=2 margen 0.13353
+L2 k=13 n=52 (4k+0) t=2 P=3 margen 0.07188
+L2 k=13 n=52 (4k+0) t=3 P=1 margen 0.10521
+L3 k=13 n=53 (4k+1) t=2 margen 0.10521
+L2 k=13 n=53 (4k+1) t=3 P=0 margen 0.10521
+L2 k=14 n=55 (4k-1) t=3 P=2 margen 0.09514
+L2 k=14 n=56 (4k+0) t=2 P=3 margen 0.04834
+L2 k=14 n=56 (4k+0) t=3 P=1 margen 0.08168
+L2 k=14 n=57 (4k+1) t=2 P=3 margen 0.03570
+L2 k=14 n=57 (4k+1) t=3 P=1 margen 0.06903
+L2 k=15 n=60 (4k+0) t=3 P=2 margen 0.05950
+L2 k=15 n=61 (4k+1) t=2 P=3 margen 0.01371
+L2 k=15 n=61 (4k+1) t=3 P=1 margen 0.04705
+L2 k=16 n=64 (4k+0) t=2 P=4 margen 0.10634
+L2 k=16 n=64 (4k+0) t=3 P=2 margen 0.02626
+L2 k=16 n=65 (4k+1) t=2 P=4 margen 0.08494
+L2 k=16 n=65 (4k+1) t=3 P=2 margen 0.01467
+L2 k=17 n=69 (4k+1) t=2 P=4 margen 0.06563
+L3 k=17 n=69 (4k+1) t=3 margen 0.14063
+L2 k=18 n=70 (4k-2) t=4 P=3 margen 0.14316
+L2 k=18 n=71 (4k-1) t=4 P=2 margen 0.14316
+L2 k=18 n=72 (4k+0) t=3 P=3 margen 0.13246
+L2 k=18 n=72 (4k+0) t=4 P=1 margen 0.13246
+L2 k=18 n=73 (4k+1) t=3 P=3 margen 0.12228
+L2 k=18 n=73 (4k+1) t=4 P=1 margen 0.12228
+L2 k=19 n=74 (4k-2) t=4 P=3 margen 0.12538
+L2 k=19 n=75 (4k-1) t=4 P=3 margen 0.11483
+L2 k=19 n=76 (4k+0) t=4 P=2 margen 0.10478
+L2 k=19 n=77 (4k+1) t=2 P=5 margen 0.11101
+L2 k=19 n=77 (4k+1) t=3 P=3 margen 0.10478
+L2 k=19 n=77 (4k+1) t=4 P=1 margen 0.10478
+L2 k=20 n=79 (4k-1) t=4 P=3 margen 0.09796
+L2 k=20 n=80 (4k+0) t=4 P=2 margen 0.08804
+L2 k=20 n=81 (4k+1) t=4 P=2 margen 0.07856
+L2 k=21 n=84 (4k+0) t=4 P=3 margen 0.07199
+L2 k=21 n=85 (4k+1) t=4 P=2 margen 0.05365
+L2 k=22 n=88 (4k+0) t=4 P=3 margen 0.04731
+L2 k=22 n=89 (4k+1) t=4 P=3 margen 0.03844
+L2 k=23 n=92 (4k+0) t=4 P=4 margen 0.14039
+L2 k=23 n=93 (4k+1) t=4 P=3 margen 0.02381
+L2 k=24 n=95 (4k-1) t=5 P=3 margen 0.14423
+L2 k=24 n=96 (4k+0) t=4 P=4 margen 0.11835
+L2 k=24 n=96 (4k+0) t=5 P=2 margen 0.13621
+L2 k=24 n=97 (4k+1) t=4 P=4 margen 0.11835
+L2 k=24 n=97 (4k+1) t=5 P=2 margen 0.13621
+L2 k=25 n=100 (4k+0) t=5 P=3 margen 0.12277
+L2 k=25 n=101 (4k+1) t=4 P=4 margen 0.09725
+L2 k=25 n=101 (4k+1) t=5 P=2 margen 0.11511
+L2 k=26 n=104 (4k+0) t=5 P=3 margen 0.10977
+L2 k=26 n=105 (4k+1) t=5 P=3 margen 0.09487
+L2 k=27 n=109 (4k+1) t=5 P=3 margen 0.08244
+L2 k=31 n=124 (4k+0) t=6 P=4 margen 0.14799
+L2 k=31 n=125 (4k+1) t=6 P=3 margen 0.14163
+L2 k=32 n=128 (4k+0) t=6 P=4 margen 0.13106
+L2 k=32 n=129 (4k+1) t=6 P=4 margen 0.12493
+L2 k=33 n=133 (4k+1) t=6 P=4 margen 0.11468
+RESUMEN k=3..320 extra=0 flags=v escenarios=2902351 (contando t de parada: 3005383) nivel2=72 nivel3=5 FALLOS=0 margen1 min=0.000808 en (15,60) C4malos=0 nvacuos=636

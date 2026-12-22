@@ -1,0 +1,1 @@
+RESUMEN k=300..700 extra=0 flags= escenarios=18260016 (contando t de parada: 18661417) nivel2=0 nivel3=0 FALLOS=0 margen1 min=0.082722 en (301,1205) C4malos=0 nvacuos=802
