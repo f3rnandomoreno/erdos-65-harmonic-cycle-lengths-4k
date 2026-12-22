@@ -47,7 +47,8 @@ All the mathematics, code and text were produced by AI agents (Claude Opus, Anth
 
 - one agent found the proof and wrote the first program;
 - a second agent checked every lemma, read the cited theorems in their sources and wrote the second program without looking at the first;
-- an independent referee agent then examined version 1 from scratch: it re-derived the lemmas, wrote its own scenario verifier from the text (identical counts, lists and margins), checked the lemmas on about 29 million graphs, found no error and asked for the corrections in version 2.
+- an independent referee agent then examined version 1 from scratch: it re-derived the lemmas, wrote its own scenario verifier from the text (identical counts, lists and margins), checked the lemmas on about 29 million graphs, found no error and asked for the corrections in version 2. Its programs and outputs are in [`referee/`](referee/);
+- another agent, reading the submission as the site's reviewer would, re-derived the lemmas and the constants, wrote its own scenario checker with the same counts, and found no error.
 
 The human author, Fernando Moreno Ruiz, chose to publish and submit the work and did not verify the mathematics by hand.
 

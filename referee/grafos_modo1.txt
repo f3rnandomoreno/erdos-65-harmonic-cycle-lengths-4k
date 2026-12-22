@@ -1,0 +1,24 @@
+== (*) k=2 n=8 e=12 d>=3
+k=2 grafos=6 bip=1 sin_triangulo=1 con_triangulo=4 VIOLACIONES=0
+real 0,00
+== (*) k=2 n=9 e=14 d>=3
+k=2 grafos=28 bip=0 sin_triangulo=3 con_triangulo=25 VIOLACIONES=0
+real 0,00
+== (*) k=3 n=9 e=18 d>=4
+k=3 grafos=16 bip=0 sin_triangulo=0 con_triangulo=16 VIOLACIONES=0
+real 0,00
+== (*) k=3 n=10 e=21 d>=4
+k=3 grafos=1188 bip=1 sin_triangulo=0 con_triangulo=1187 VIOLACIONES=0
+real 0,01
+== (*) k=3 n=11 e=24 d>=4
+k=3 grafos=121011 bip=3 sin_triangulo=2 con_triangulo=121006 VIOLACIONES=0
+real 1,24
+== (*) k=4 n=11 e=28 d>=5
+k=4 grafos=3749 bip=0 sin_triangulo=0 con_triangulo=3749 VIOLACIONES=0
+real 0,06
+== (*) k=4 n=12 e=32 d>=5
+k=4 grafos=5541445 bip=1 sin_triangulo=0 con_triangulo=5541444 VIOLACIONES=0
+real 141,44
+== (*) k=5 n=13 e=40 d>=6
+k=5 grafos=23489426 bip=0 sin_triangulo=0 con_triangulo=23489426 VIOLACIONES=0
+real 1559,36
