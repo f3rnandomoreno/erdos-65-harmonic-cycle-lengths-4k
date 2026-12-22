@@ -1,0 +1,232 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathcal{C}}
+\title{Erd\H{o}s Problem 65(ii) for all graphs with at most $4k+1$ vertices}
+\author{Fernando Moreno Ruiz\thanks{The proofs, programs and text were produced by AI agents (Claude, Anthropic). Not checked by hand by a human mathematician. See Section~\ref{sec:how}.}}
+\date{22 December 2026, version 2}
+\begin{document}\maketitle
+
+\section{Statement}
+For a finite simple graph $G$ let $\C(G)$ be the set of lengths of its cycles and $s(G)=\sum_{\ell\in\C(G)}1/\ell$. For $k\ge2$ put
+\[B_k=\sum_{j=2}^{k}\frac1{2j}=\frac{H_k-1}2,\qquad H_m=\sum_{i=1}^m\frac1i .\]
+If $n\ge2k$ then $\C(K_{k,n-k})=\{4,6,\dots,2k\}$ and $s(K_{k,n-k})=B_k$. Erd\H{o}s (1981) conjectured that $K_{k,n-k}$ minimises $s$ among graphs with $n$ vertices and at least $k(n-k)$ edges \cite[Conjecture~1.1]{MMPS}. This is the second question of Erd\H{o}s Problem~65.
+
+\begin{theorem}\label{thm:main}
+Let $k\ge2$ and $2k\le n\le4k+1$. Every graph $G$ with $n$ vertices and at least $k(n-k)$ edges satisfies $s(G)\ge B_k$, with equality if and only if $G\cong K_{k,n-k}$.
+\end{theorem}
+
+For $k=2$ and for $k\ge300$ the proof below is by hand. For $3\le k\le299$ it ends with a finite computation over \emph{scenarios}, which are lists of cycle lengths that the lemmas force, not over graphs. That computation runs in seconds and was done by two independent programs (Section~\ref{sec:comp}).
+
+\paragraph{What was known.} Milojevi\'c, Montgomery, Pokrovskiy and Sudakov \cite[Theorem~1.2]{MMPS} prove the conjecture, with uniqueness, for all $n\ge2k$ when $k\ge k_0$; no value of $k_0$ is given. Psykovsky \cite{Psy} proves the inequality for $k=2$ and all $n$ with computer assistance, without uniqueness. A preprint on GitHub \cite{Wy} proves the conjecture for $k\ge4$ and $n\le2k+4$, and Canli \cite{Canli} checks every graph with $n\le11$ by computer. A companion note \cite{M1} proves Theorem~\ref{thm:main} by hand for $n\le3k+1$ and for bipartite graphs with $n\le4k+1$; for $k\ge6$ and $n\ge2k+1+2\sqrt{k-1}$ it uses a theorem of Brandt, Faudree and Goddard whose proof is only in a thesis. The present proof does not use that theorem.
+
+\paragraph{What is new.} Theorem~\ref{thm:main} for every $k\ge2$ and every $n\le4k+1$; beyond the sources above and \cite{M1}, this adds graphs with a triangle for $\max(12,3k+2)\le n\le4k+1$, non-bipartite triangle-free graphs for $(2+\sqrt2)k<n\le4k+1$ (and $n\ge12$), and a proof of the whole range that does not use the thesis-only theorem. Section~\ref{sec:stop} explains why the method stops at $n=4k+1$.
+
+\section{Results used}
+\begin{itemize}
+\item[\textbf{[B]}] Brandt \cite{Brandt}: every non-bipartite graph of order $n$ with more than $(n-1)^2/4+1$ edges contains cycles of every length between $3$ and the length of a longest cycle.
+\item[\textbf{[EG]}] Erd\H{o}s and Gallai \cite[(2.7)]{EG}: every graph with $n$ nodes and more than $(n-1)l/2$ edges ($l\ge2$) contains a circuit with more than $l$ edges.
+\item[\textbf{[J]}] Jackson \cite{Jackson}, as stated in \cite[Theorem~1.1]{KLZ}: let $H$ be bipartite with parts $X,Y$, $|X|=a\ge2$, $|Y|=b$, and every vertex of $X$ of degree at least $\delta$, where $\delta\le b$. If $a\le\delta$ and $b\le2\delta-2$, then $H$ has a cycle of length $2a$.
+\item[\textbf{[GHLM]}] Gao, Huo, Liu and Ma \cite[Theorem~1.3]{GHLM}: every graph with minimum degree at least $r+1$ contains $r$ cycles whose lengths form an arithmetic progression of $r$ terms with common difference one or two.
+\end{itemize}
+We read [EG] and [GHLM] in the original papers, [J] in the literal restatement of \cite{KLZ}, and [B] in its original abstract and in the restatements \cite[Theorem~2.12]{BFG} and \cite[Theorem~2.5]{MMPS}.
+
+\section{Reduction to minimum degree at least $k+1$}
+We use that $\C(H)\subseteq\C(G)$ for $H\subseteq G$.
+
+\begin{lemma}\label{lem:ineq}
+For $k\ge2$: $\sum_{\ell=3}^{k+1}1/\ell>B_k$, and $B_{k+1}>B_k$.
+\end{lemma}
+\begin{proof}
+The first difference is $F(k)=H_k/2+1/(k+1)-1$; $F(2)=1/12$ and $F(k+1)-F(k)=k/(2(k+1)(k+2))>0$.
+\end{proof}
+
+\begin{lemma}[exact edge number]\label{lem:exact}
+If the theorem holds for graphs with exactly $k(n-k)$ edges, it holds for $(k,n)$.
+\end{lemma}
+\begin{proof}
+If $e(G)>k(n-k)$, take a spanning subgraph $H$ with exactly $k(n-k)$ edges: $s(G)\ge s(H)\ge B_k$. If $s(G)=B_k$ then $H\cong K_{k,n-k}$, and an edge of $G$ outside $H$ joins two vertices of one part, which have a common neighbour; the triangle gives $s(G)\ge B_k+1/3$.
+\end{proof}
+
+\begin{lemma}[$n=2k$]\label{lem:base}
+The theorem holds for $n=2k$.
+\end{lemma}
+\begin{proof}
+Let $e(G)=k^2$. If $G$ is bipartite with parts of sizes $a+b=2k$, then $k^2\le ab\le k^2$ forces $G=K_{k,k}$. Otherwise $k^2>(2k-1)^2/4+1$ (as $k\ge2$), so by [B] $G$ has cycles of all lengths from $3$ to its circumference $L$, and by [EG] with $l=k$, since $k^2>(2k-1)k/2$, $L\ge k+1$. Then $s(G)\ge\sum_{\ell=3}^{k+1}1/\ell>B_k$ by Lemma~\ref{lem:ineq}.
+\end{proof}
+
+\begin{lemma}[a vertex of degree at most $k$]\label{lem:low}
+Let $n>2k$, assume the theorem for $(k,n-1)$, and let $G$ have $n$ vertices, $e(G)=k(n-k)$ and a vertex $v$ of degree at most $k$. Then $s(G)\ge B_k$, with equality only for $K_{k,n-k}$.
+\end{lemma}
+\begin{proof}
+$G-v$ has at least $k(n-1-k)$ edges, so $s(G)\ge s(G-v)\ge B_k$. If $s(G)=B_k$, then $G-v\cong K_{k,n-1-k}$ with parts $A$ ($|A|=k$) and $B$, and $\deg v=k$. If $v$ has neighbours in both parts there is a triangle. If $N(v)\subseteq A$, then $N(v)=A$ and $G\cong K_{k,n-k}$. If $N(v)\subseteq B$ and $|B|=k$, then $G\cong K_{k,k+1}$. If $N(v)\subseteq B$ and $|B|\ge k+1$, two neighbours $b_1,b_2$ of $v$ are joined in $K_{k,|B|}$ by a path with $2k$ edges through all of $A$, which with $v$ closes a cycle of length $2k+2$. Triangles and cycles of length $2k+2$ give $s(G)>B_k$.
+\end{proof}
+
+By induction on $n$ from Lemma~\ref{lem:base}, it remains to prove:
+\begin{quote}
+\emph{($\ast$) If $k\ge2$, $2k+1\le n\le4k+1$, $e(G)=k(n-k)$ and $\delta(G)\ge k+1$, then $s(G)>B_k$.}
+\end{quote}
+Throughout the rest of the paper $G$ is such a graph and $e=k(n-k)$.
+
+\section{Bipartite graphs}
+\begin{lemma}\label{lem:bip}
+If $G$ in ($\ast$) is bipartite, then $\{4,6,\dots,2k+2\}\subseteq\C(G)$, so $s(G)\ge B_{k+1}>B_k$.
+\end{lemma}
+\begin{proof}
+Let $A$ be a smaller part and $Q$ a larger one. Then $|A|\le\lfloor n/2\rfloor\le2k$, and $|Q|\ge|A|\ge k+1$ because every vertex of $Q$ has at least $k+1$ neighbours in $A$. For $2\le j\le k+1$ take $X\subseteq Q$ with $|X|=j$ and apply [J] to the edges between $X$ and $A$, with $\delta=k+1\le|A|$: $j\le\delta$ and $|A|\le2k=2\delta-2$. This gives a cycle of length $2j$.
+\end{proof}
+
+\section{Lemmas for non-bipartite graphs}
+For a vertex $v$ let $D_v=\deg v$, $N(v)$ its neighbourhood, $A_v$ the average degree of the neighbours of $v$, and $T_v=2e(G[N(v)])/D_v$ the average degree inside $G[N(v)]$. Let $p_0=\lfloor(k+1)/2\rfloor+1$.
+
+\begin{lemma}[short even cycles]\label{lem:even}
+There is a vertex $v$ such that, with $t=\lceil T_v\rceil$ and
+\[P(t)=\min\Big(p_0,\ \Big\lceil\frac{6e}{n}-n-2t\Big\rceil\Big),\]
+$\C(G)$ contains $2j$ for every $2\le j\le P(t)$.
+\end{lemma}
+\begin{proof}
+Since $\sum_vD_vA_v=\sum_vD_v^2$, we have $\sum_vD_v(2A_v+D_v)=3\sum_vD_v^2\ge3\cdot\frac{2e}{n}\sum_vD_v$, so some $v$ has $2A_v+D_v\ge6e/n$. Fix it. For $u\in N(v)$ let $h(u)$ be the number of neighbours of $u$ outside $N(v)$ (including $v$); the average of $h$ over $N(v)$ is $A_v-T_v$. As $2p_0-2\le k+1\le D_v$, let $Y\subseteq N(v)$ consist of $2p_0-2$ vertices with the largest values of $h$, and let $X$ be the set of vertices $w\notin N(v)$ with $|N(w)\cap Y|\ge p_0$. Counting the edges between $Y$ and $V\setminus N(v)$,
+\[(2p_0-2)(A_v-T_v)\le\sum_{u\in Y}h(u)\le|X|(2p_0-2)+(n-D_v-|X|)(p_0-1),\]
+so $|X|\ge2A_v+D_v-n-2T_v\ge6e/n-n-2t$, and $|X|\ge P(t)$ because $|X|$ is an integer. For $2\le j\le P(t)$ apply [J] to $j$ vertices of $X$ and to $Y$ (disjoint sets), with $\delta=p_0$: $j\le p_0$ and $|Y|=2p_0-2$. This gives a cycle of length $2j$.
+\end{proof}
+
+\begin{lemma}[cycles through $v$]\label{lem:fan}
+For the vertex $v$ of Lemma~\ref{lem:even}, if $t\ge1$ then $\{3,\dots,t+2\}\subseteq\C(G)$.
+\end{lemma}
+\begin{proof}
+$H=G[N(v)]$ has average degree $T_v>t-1$. A subgraph $M$ of $H$ with average degree $>t-1$ and the fewest vertices is connected, has more than $t$ vertices, and has minimum degree $>(t-1)/2$ (deleting a vertex of smaller degree would keep the average above $t-1$). Let $x_1\dots x_r$ be a longest path of $M$. Since $M$ is connected with at least $3$ vertices, $r\ge3$ when $t\ge2$ (and $r\ge2=t+1$ when $t=1$). If $r\le t$, all neighbours of $x_1$ and $x_r$ lie on the path and $\deg x_1+\deg x_r\ge t\ge r$, so for some $i$ both $x_1x_{i+1}$ and $x_ix_r$ are edges and $x_1,\dots,x_r$ lie on a cycle; as $M$ is connected and has more than $r$ vertices, a longer path would exist. Hence $H$ has a path $x_1\dots x_{t+1}$, and $v x_1\dots x_j v$ is a cycle of length $j+1$ for $2\le j\le t+1$. (This is the Erd\H{o}s--Gallai path theorem \cite{EG} applied to $H$.)
+\end{proof}
+
+\begin{lemma}[chords of a longest cycle]\label{lem:chords}
+Let $L$ be the circumference of $G$, $r=n-L$ and $m=e-r\lfloor L/2\rfloor-\binom r2-L$. Then $L\ge k+2$, $L\in\C(G)$, and there are at least $\lceil m/L\rceil$ distinct integers $i\in[2,L/2]$ with $i+1\in\C(G)$ and $L-i+1\in\C(G)$.
+\end{lemma}
+\begin{proof}
+$L\ge\delta+1\ge k+2$: the last vertex of a longest path has all its neighbours on it. Let $C$ be a cycle of length $L$. A vertex outside $C$ has no two consecutive neighbours on $C$ (that would give a longer cycle), so it has at most $\lfloor L/2\rfloor$ neighbours on $C$. There are at most $\binom r2$ edges outside $C$, so $C$ has at least $m$ chords. A chord joining vertices at distance $i$ along $C$ ($2\le i\le L/2$) closes cycles of lengths $i+1$ and $L-i+1$, and at most $L$ chords have the same distance $i$.
+\end{proof}
+
+\begin{lemma}[a progression]\label{lem:ap}
+$\C(G)$ contains $k$ lengths forming an arithmetic progression with difference $1$ or $2$, all in $[3,L]$.
+\end{lemma}
+\begin{proof}
+[GHLM] with $r=k$, as $\delta(G)\ge k+1$.
+\end{proof}
+
+\begin{lemma}[shortest odd cycle]\label{lem:odd}
+If $G$ is non-bipartite and triangle-free and $g$ is the length of a shortest odd cycle, then $g(k+1)\le2n$; in particular $g\in\{5,7\}$.
+\end{lemma}
+\begin{proof}
+Let $C$ be a shortest odd cycle; it has no chords. If $w\notin C$ has two neighbours on $C$, the two arcs between them have lengths of different parity, and the odd one closes with $w$ an odd cycle, so it has length at least $g-2$; hence the two neighbours are at distance $2$ on $C$. Three neighbours pairwise at distance $2$ would force $g=6$. So every vertex has at most two neighbours on $C$, and counting edges at $C$ gives $g(k+1)\le\sum_{x\in C}\deg x\le2n$. With $n\le4k+1<4(k+1)$ we get $g<8$.
+\end{proof}
+
+\begin{lemma}[$C_4$]\label{lem:c4}
+If $2e(2e-n)>n^2(n-1)$ then $4\in\C(G)$. The hypothesis $2e(2e-n)>n^2(n-1)$ is satisfied for all $k\ge3$ and $2k+1\le n\le4k+1$, so $4\in\C(G)$ in that whole range.
+\end{lemma}
+\begin{proof}
+By convexity $\sum_v\binom{D_v}2\ge n\binom{2e/n}2=e(2e/n-1)$, which under the hypothesis exceeds $\binom n2$, so two vertices have two common neighbours. For the second claim, $\sum_v\binom{D_v}2\ge n\binom{k+1}2>\binom n2$ when $k(k+1)>n-1$, which holds for $k\ge4$ (as $n-1\le4k$) and for $k=3$, $n\le12$. For $k=3$, $n=13$: $2e(2e-n)=60\cdot47>13^2\cdot12$. (The programs of Section~\ref{sec:comp} also check the inequality for every $(k,n)$.)
+\end{proof}
+
+\begin{lemma}[local $C_5$ and $C_6$]\label{lem:local}
+Let $v$ be the vertex of Lemma~\ref{lem:even}. (a) If $T_v>1$ and $k\ge8$, then $5\in\C(G)$. (b) If $T_v>2$ and $k\ge12$, then $6\in\C(G)$.
+\end{lemma}
+\begin{proof}
+Let $H=G[N(v)]$ and $W=V\setminus(\{v\}\cup N(v))$; $|W|\le n-k-2\le3k-1$.
+(a) If $H$ has a path with $4$ vertices, it closes with $v$ a $5$-cycle. Otherwise every component of $H$ is an isolated vertex, a star or a triangle. Let $U$ consist of the leaves of each star with at least two leaves, the three vertices of each triangle, and one end of each component that is a single edge. Then $|U|=e(H)=T_vD_v/2>(k+1)/2$, so $|U|\ge5$. Each $u\in U$ has at most two neighbours in $H$, hence at least $k-2$ in $W$, and $5(k-2)>4(k-2)>3k-1\ge|W|$, so two vertices $u,u'\in U$ have a common neighbour $y\in W$. By the choice of $U$, $u$ has a neighbour $u_2\in H$ with $u_2\ne u'$: the centre of its star or the other end of its edge, which are not in $U$, or one of its two neighbours in its triangle. Then $v\,u_2\,u\,y\,u'\,v$ is a $5$-cycle.
+(b) If $H$ has a path with $5$ vertices, it closes with $v$ a $6$-cycle. Otherwise some component $M$ of $H$ has average degree $>2$. If $|M|\ge5$, then $M$ has no cycle of length $\ge5$, none of length $4$ (with connectivity it would extend to a path with $5$ vertices), and no two triangles (sharing an edge they contain a $4$-cycle, otherwise a path with $5$ vertices appears); so $e(M)\le|M|$, a contradiction. Hence $|M|=4$ and $M$ is $K_4$ or $K_4$ minus an edge. Each vertex of $M$ has at most $3$ neighbours in $H$, hence at least $k-3$ in $W$, and $4(k-3)>3k-1$, so two vertices $u,u'$ of $M$ have a common neighbour $y\in W$. Of the two perfect matchings of $M$'s vertex set that do not pair $u$ with $u'$, the missing edge (if any) destroys at most one; so there are edges $uu_2$ and $u'u_3$ with $\{u_2,u_3\}$ the other two vertices. Then $v\,u_2\,u\,y\,u'\,u_3\,v$ is a $6$-cycle.
+\end{proof}
+
+\section{Non-bipartite graphs: the scenarios}\label{sec:scen}
+Let $G$ in ($\ast$) be non-bipartite and $v,t,P=P(t)$ as in Lemma~\ref{lem:even}.
+
+\paragraph{$k=2$.} Here $n\le9$ and $\delta\ge3$. A triangle gives $s(G)\ge1/3>1/4=B_2$. If $G$ is triangle-free and has no $4$-cycle, its girth is at least $5$, and a vertex, its $\ge3$ neighbours and their $\ge6$ further neighbours are distinct, so $n\ge10$. Hence there is a $4$-cycle and an odd cycle, and $s(G)>1/4$.
+
+\paragraph{$k\ge3$.} $\C(G)$ contains one of the following sets $K$:
+\begin{itemize}
+\item[(A)] $G$ triangle-free ($t=0$): $K=\{4\}\cup\{4,6,\dots,2P(0)\}\cup\{g\}$ with $g$ odd, $g\ge5$, $g(k+1)\le2n$ (Lemmas~\ref{lem:even}, \ref{lem:odd}, \ref{lem:c4});
+\item[(B)] $G$ has a triangle: $K=\{3,4\}\cup\{4,6,\dots,2P(t)\}\cup\{3,\dots,t+2\}$ for the $t\ge0$ of Lemma~\ref{lem:even} (Lemmas~\ref{lem:even}, \ref{lem:fan}, \ref{lem:c4}).
+\end{itemize}
+In addition $\C(G)$ contains a progression $\Lambda$ as in Lemma~\ref{lem:ap}, and the circumference $L\in[k+2,n]$ with the chords of Lemma~\ref{lem:chords}; in case (B), $5\in\C(G)$ if $t\ge2$ and $k\ge8$, and $6\in\C(G)$ if $t\ge3$ and $k\ge12$ (Lemma~\ref{lem:local}, since $t\ge2$ means $T_v>1$). Write $S=\{g\}$ in case (A) and $S=\{3,\dots,\max(3,t+2)\}$ in case (B).
+
+\section{Non-bipartite graphs with $k\ge300$}\label{sec:large}
+Let $f(n)=6k(n-k)/n-n$, the quantity in $P(t)$. It is concave, $f(2k)=k$ and $f(4k+1)=k/2-5/8-3/(8(4k+1))$, so $f\ge k/2-5/8-3/(8(4k+1))$ on $[2k,4k+1]$. Treating $k$ even and odd separately, $\lceil f-2t\rceil\ge(k-1)/2-2t$, and as $p_0\ge(k+1)/2$,
+\[P(t)\ge\frac{k-1}2-2t,\qquad 2P(t)\le2p_0\le k+3,\qquad B_k-B_P=\frac12\sum_{j=P+1}^k\frac1j<\frac12\ln\frac kP .\]
+The even lengths $4,\dots,2P$ contribute $B_P$. Below, every constant is monotone in $k$ and is evaluated at $k=300$; the logarithmic bounds compare a sum of $1/\ell$ over an arithmetic progression with an integral.
+
+\begin{lemma}\label{lem:lambda}
+In case (A), and in case (B) with $t\le k/8$: either $s(G)>B_k$, or $\sum_{\ell\in\Lambda\setminus K}1/\ell\ge0.28$.
+\end{lemma}
+\begin{proof}
+Here $\max S\le\max(7,t+2)<k/2-1\le2P$. So the elements of $K$ are $3$ (case (B)), the even numbers $4,\dots,2P$, and the elements of $S$; the odd elements of $K$ are at most $\max S$, and all elements are at most $k+3$. Let $\Lambda=\{a,a+h,\dots,a+(k-1)h\}\subseteq[3,4k+1]$.
+\begin{itemize}
+\item $h=2$, $a$ even, $a\le2P+2$: then $K\cup\Lambda\supseteq\{4,6,\dots,2k+2\}$ and $s(G)\ge B_{k+1}>B_k$.
+\item $h=2$, $a$ even, $a\ge2P+4$: $\Lambda\cap K=\emptyset$, and $k$ even numbers at most $4k$ give at least $\sum_{j=k+1}^{2k}\frac1{2j}\ge\frac12\ln\frac{2k+1}{k+1}>0.345$.
+\item $h=2$, $a$ odd, $a>\max S$: $\Lambda\cap K=\emptyset$, and $k$ odd numbers at most $4k+1$ give at least $\sum_{j=k+1}^{2k}\frac1{2j+1}\ge\frac12\ln\frac{4k+3}{2k+3}>0.345$.
+\item $h=2$, $a$ odd, $a\le\max S$: $\Lambda$ contains every odd number from $a$ to $2k+1$; those above $\max S$ are not in $K$, and their sum is at least $\frac12\ln\frac{2k+3}{\max S+2}$, which exceeds $1$.
+\item $h=1$, $a\ge k+4$: $\Lambda\cap K=\emptyset$, and $k$ consecutive integers at most $4k+1$ give at least $\ln\frac{4k+2}{3k+2}>0.2871$.
+\item $h=1$, $\max S<a\le k+3$: the odd elements of $\Lambda$ are not in $K$; they start at $a$ or $a+1$ and number at least $(k-1)/2$, so their sum is at least $\frac12\ln\frac{a+k}{a+1}\ge\frac12\ln\frac{2k+3}{k+4}>0.342$.
+\item $h=1$, $a\le\max S$: $\Lambda\supseteq[a,a+k-1]\supseteq[\max S,k+2]$, and the odd numbers in $(\max S,k+2]$ give at least $\frac12\ln\frac{k+3}{\max S+2}$, which is at least $\frac12\ln\frac{k+3}{k/8+4}>0.99$ in case (B) and $\frac12\ln\frac{k+3}9>1.7$ in case (A).\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of ($\ast$) for non-bipartite $G$ and $k\ge300$]
+We have
+\[s(G)\ge B_P+\sum_{\ell\in S,\ \ell\text{ odd}}\frac1\ell+\sum_{\ell\in\Lambda\setminus K}\frac1\ell .\]
+Unless Lemma~\ref{lem:lambda} already gives $s(G)>B_k$, it suffices that the last two terms exceed $B_k-B_P$.
+\begin{itemize}
+\item Case (A): $P\ge P(0)\ge(k-1)/2$, so $B_k-B_P<\frac12\ln\frac{2k}{k-1}\le0.3483<\frac17+0.28$.
+\item Case (B), $t=0$: the same bound, and $\frac13+0.28>0.3483$.
+\item Case (B), $t\in\{1,2\}$: $P\ge(k-9)/2$ and $\frac12\ln\frac{2k}{k-9}\le0.362<\frac13+0.28$.
+\item Case (B), $3\le t\le k/8$: $P\ge(k-2)/4$ and $\frac12\ln\frac{4k}{k-2}\le0.6965<\frac13+\frac15+0.28$, since $3,5\in S$.
+\item Case (B), $t>k/8$: by Lemma~\ref{lem:fan}, $s(G)\ge H_{t+2}-\frac32>\ln\frac k8+\gamma-\frac32$, while $B_k=\frac{H_k-1}2<\frac12\bigl(\ln k+\gamma+\frac1{2k}-1\bigr)$. The difference is greater than $\frac12\ln k-2.7909-\frac1{4k}>0$ for $k\ge267$.\qedhere
+\end{itemize}
+\end{proof}
+
+\section{Non-bipartite graphs with $3\le k\le299$: finite computation}\label{sec:comp}
+For each $k\in[3,299]$ and $n\in[2k+1,4k+1]$ the programs list the scenarios of Section~\ref{sec:scen}:
+\begin{itemize}
+\item case (A): $K=\{4\}\cup\{4,\dots,2P(0)\}\cup\{g\}$ for every odd $g\ge5$ with $g(k+1)\le2n$;
+\item case (B): $K=\{3,4\}\cup\{4,\dots,2P(t)\}\cup\{3,\dots,t+2\}$ for $t=0,1,2,\dots$, stopping at the first $t$ with $\sum_{\ell=3}^{t+2}1/\ell>B_k$ (larger $t$ give larger sets).
+\end{itemize}
+For each scenario they compute a lower bound for $s(G)$ in up to three levels, and stop as soon as it exceeds $B_k$:
+\begin{enumerate}
+\item $\sum_{\ell\in K}1/\ell+\min_\Lambda\sum_{\ell\in\Lambda\setminus K}1/\ell$, the minimum over all progressions $\Lambda\subseteq[3,n]$ of $k$ terms with difference $1$ or $2$ (Lemma~\ref{lem:ap});
+\item the minimum over $L\in[k+2,n]$ and progressions $\Lambda\subseteq[3,L]$ of: the sum over $K\cup\Lambda\cup\{L\}$, plus the sum of the $\lceil m/L\rceil$ smallest values, over $i\in[2,L/2]$, of the sum over $\{i+1,L-i+1\}\setminus(K\cup\Lambda\cup\{L\})$ (Lemma~\ref{lem:chords}; distinct $i$ give disjoint pairs);
+\item level 2 after adding $5$ to $K$ when $t\ge2$ and $k\ge8$, and $6$ when $t\ge3$ and $k\ge12$ (Lemma~\ref{lem:local}).
+\end{enumerate}
+The programs also check the hypothesis of Lemma~\ref{lem:c4} for every $(k,n)$. Arithmetic is in integers: $1/\ell$ is replaced by $\lfloor10^{15}/\ell\rfloor$ (or $\lfloor10^{16}/\ell\rfloor$) and each term of $B_k$ is rounded up, so ``bound $>B_k$'' is a proved inequality.
+
+\paragraph{Result.} For $3\le k\le320$: $3\,005\,383$ scenarios; level 1 suffices for all but $72$; level 2 for all but $5$, namely $(k,n)=(11,45),(12,48),(12,49),(13,53)$ with $t=2$ and $(17,69)$ with $t=3$; level 3 settles these. No scenario fails. The smallest level-1 margin is $0.000808$, at $(k,n)=(15,60)$. Two programs written separately by different agents, \texttt{verify\_range.cpp} and \texttt{range\_check.cpp}, give identical counts, lists and margins; a third, in Python with exact fractions for $B_k$, agrees for $k\le60$. Each runs in seconds.
+
+\begin{corollary}
+For $2k\le n\le4k-3$ level 1 suffices in every scenario, so Lemmas~\ref{lem:chords} and~\ref{lem:local} are not needed in that range.
+\end{corollary}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Lemmas~\ref{lem:exact}, \ref{lem:base} and \ref{lem:low} and induction on $n$ it suffices to prove ($\ast$). Bipartite graphs: Lemma~\ref{lem:bip}. Non-bipartite graphs: $k=2$ in Section~\ref{sec:scen}, $3\le k\le299$ by the computation above, $k\ge300$ in Section~\ref{sec:large}.
+\end{proof}
+
+\section{Where the method stops}\label{sec:stop}
+At $n=4k+2$ the bipartite argument fails for parts of size $2k+1$: [J] needs $|A|\le2k$, and \cite[Example~1.3]{KLZ} shows that the bound is sharp for Jackson's theorem. For non-bipartite graphs, the same computation with $n\le4k+2$ leaves exactly two scenarios with $k\le150$ uncovered: $(k,n)=(6,26)$ with $g=7$ (short by $0.0051$) and $(24,98)$ with $t=4$ (short by $0.0067$). For example, at $(6,26)$ the set $\{4,7,16,\dots,21\}$ is compatible with all the lemmas and has sum $0.71999\ldots<B_6=0.725$. No graph with such a set of cycle lengths is known; these are limits of the method, not counterexamples. J.~Lin \cite{Lin} proves a sharp edge-count analogue of [GHLM] ($k$ cycles with lengths in arithmetic progression with difference $1$ or $2$) and, for $2k+2\le n\le4k+1$, a result on $k$ cycles of consecutive even lengths; these do not fix where the lengths start, so they do not give our bound.
+
+\section{How this was produced}\label{sec:how}
+All the work was done by AI agents (Claude Opus, Anthropic, in Claude Code). One agent found the proof and wrote the first program. A second agent checked every lemma, read [GHLM] and [EG] in the originals and wrote the second program without looking at the first. A coordinating agent wrote this text. A separate referee agent examined version~1 from scratch: it re-derived every lemma, wrote its own scenario verifier from the text (same counts, same level-2 and level-3 lists and margins), checked the lemmas on about $29$ million graphs from \texttt{geng} and the constants for $k\ge300$, found no error, and asked for the corrections in version~2. The human author chose to submit the work and did not verify the mathematics by hand. Programs and logs: \url{https://github.com/f3rnandomoreno/erdos-65-harmonic-cycle-lengths-4k}.
+
+\begin{thebibliography}{99}\small
+\bibitem{BFG} S.~Brandt, R.~Faudree, W.~Goddard, Weakly pancyclic graphs, \emph{J. Graph Theory} 27 (1998) 141--176.
+\bibitem{Brandt} S.~Brandt, A sufficient condition for all short cycles, \emph{Discrete Appl. Math.} 79 (1997) 63--66.
+\bibitem{EG} P.~Erd\H{o}s, T.~Gallai, On maximal paths and circuits of graphs, \emph{Acta Math. Acad. Sci. Hungar.} 10 (1959) 337--356, \url{https://users.renyi.hu/~p_erdos/1959-10.pdf}.
+\bibitem{GHLM} J.~Gao, Q.~Huo, C.-H.~Liu, J.~Ma, A unified proof of conjectures on cycle lengths in graphs, \emph{Int. Math. Res. Not.} (2022), \url{https://arxiv.org/abs/1904.08126}.
+\bibitem{Jackson} B.~Jackson, Cycles in bipartite graphs, \emph{J. Combin. Theory Ser. B} 30 (1981) 332--342.
+\bibitem{KLZ} A.~Kostochka, R.~Luo, D.~Zirlin, Super-pancyclic hypergraphs and bipartite graphs, \url{https://arxiv.org/abs/1905.03758}.
+\bibitem{M1} F.~Moreno Ruiz, Erd\H{o}s Problem 65(ii): complete bipartite graphs minimise the harmonic sum of cycle lengths when $n\le3k+1$, \url{https://github.com/f3rnandomoreno/erdos-65-harmonic-cycle-lengths} (2026).
+\bibitem{MMPS} A.~Milojevi\'c, R.~Montgomery, A.~Pokrovskiy, B.~Sudakov, Minimising the harmonic sum of cycle lengths, \url{https://arxiv.org/abs/2609.26401} (2026).
+\bibitem{Wy} wyattfleetcontrols (GitHub user; no author name given), Sharp harmonic cycle-length inequalities for complete multipartite graphs, preprint (October 2026), \url{https://github.com/wyattfleetcontrols/harmonic-cycle-lengths}.
+\bibitem{Canli} A.~Canli, Erd\H{o}s's harmonic sum of cycle lengths: exhaustive check for graphs on at most 11 vertices, \url{https://github.com/arhancanli/quantavane-harmonic-cycle-lengths} (2026).
+\bibitem{Lin} J.~Lin, Size conditions for admissible or consecutive even cycles in graphs, \url{https://arxiv.org/abs/2603.27975} (2026).
+\bibitem{Psy} V.~Psykovsky, Harmonic sums of cycle lengths in sparse graphs, Zenodo, \url{https://doi.org/10.5281/zenodo.25189121} (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,3 @@
+FAIL: d=6 n=26 (4d+2) triangle-free g=7 -0.00501
+FAIL: d=24 n=98 (4d+2) t=4 P=3 -0.00665
+d=3..150, 2d+1<=n<=4d+2: scenarios=458584, needing level 2=122, needing level 3=14, FAILURES=2, least level-1 margin=0.000808 at (d,n)=(15,60)
